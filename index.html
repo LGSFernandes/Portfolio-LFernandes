@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LFernandes | Desenvolvedor Web</title>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="src/assets/favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="src/assets/favicon/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="src/assets/favicon/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="src/assets/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="src/assets/favicon/site.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="src/assets/css/style.css">
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">LFernandes</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- PARTICLES -->
+<div id="particles-js"></div>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">LF<span style="color:var(--text2);font-weight:400;">ernandes</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="nav-link active">Início</a></li>
+    <li><a href="#projetos" class="nav-link">Projetos</a></li>
+    <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+    <li><a href="#contato" class="nav-link">Contato</a></li>
+  </ul>
+  <div class="nav-right" style="display:flex;align-items:center;gap:1rem;">
+    <div class="theme-toggle" id="themeToggle" title="Alternar tema">
+      <div class="toggle-thumb" id="toggleThumb">
+        <span id="toggleIcon">🌙</span>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#hero" class="nav-link">Início</a></li>
+    <li><a href="#projetos" class="nav-link">Projetos</a></li>
+    <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+    <li><a href="#contato" class="nav-link">Contato</a></li>
+  </ul>
+</div>
+
+<!-- ─── SECTION 1: HERO ─── -->
+<section id="hero">
+  <div class="polygon-left"></div>
+  <div class="avatar-overlay avatar-left">
+    <img src="./src/assets/avatar/avatar-inicial.png" alt="LFernandes Avatar"/>
+  </div>
+
+  <div class="section-content">
+    <div class="hero-layout">
+      <div class="hero-text reveal">
+        <div class="hero-badge">Disponível para projetos</div>
+        <div class="typed-wrapper">
+          <span id="typed-text"></span><span class="typed-cursor">|</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="line1">Olá, sou</span><br/>
+          <span class="line2">LFernandes</span>
+        </h1>
+        <p class="hero-sub">
+          Desenvolvedor Web apaixonado por criar experiências digitais incríveis. <br><br>
+          Especializado em Back-End. Também em constante evolução para o Front-End
+        </p>
+        <div class="hero-ctas">
+          <a href="#projetos" class="btn-primary">
+            <span>Ver Projetos</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+          <a href="#contato" class="btn-outline">
+            <span>Falar Comigo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span class="scroll-text">SCROLL</span>
+  </div>
+</section>
+
+<!-- ─── SECTION 2: PROJECTS ─── -->
+<section id="projetos">
+  <div class="polygon-right"></div>
+  <div class="avatar-overlay avatar-right">
+    <img src="./src/assets/avatar/avatar-projetos.png" alt="Projects Avatar" />
+  </div>
+
+  <div class="section-content">
+    <div class="projects-layout">
+      <div class="projects-text reveal">
+        <div class="section-label">Portfólio</div>
+        <h2 class="section-title">Meus <span>Projetos</span></h2>
+        <p class="section-desc">Uma seleção dos meus trabalhos mais recentes. Cada projeto representa um desafio único e uma solução criativa.</p>
+
+        <!-- Carousel -->
+        <div class="carousel-container">
+          <div class="carousel-track" id="carouselTrack">
+
+            <div class="project-card" data-index="0">
+              <div class="card-inner">
+                <svg class="card-border-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="298" height="338" rx="16" ry="16"/>
+                </svg>
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#7c3aed22,#9d5cf633);">🛒</div>
+                <div class="card-body">
+                  <div class="card-tag">E-commerce · React · Node.js</div>
+                  <div class="card-title">ShopFlow — Plataforma de Vendas</div>
+                  <div class="card-desc">E-commerce completo com painel admin, pagamentos e gestão de estoque em tempo real.</div>
+                  <a href="#" class="card-link">
+                    Ver Projeto
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" data-index="1">
+              <div class="card-inner">
+                <svg class="card-border-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="298" height="338" rx="16" ry="16"/>
+                </svg>
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#3178c622,#61dafb33);">📊</div>
+                <div class="card-body">
+                  <div class="card-tag">Dashboard · TypeScript · Chart.js</div>
+                  <div class="card-title">DataVis — Analytics Dashboard</div>
+                  <div class="card-desc">Dashboard analítico com gráficos interativos, filtros avançados e exportação de dados.</div>
+                  <a href="#" class="card-link">
+                    Ver Projeto
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" data-index="2">
+              <div class="card-inner">
+                <svg class="card-border-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="298" height="338" rx="16" ry="16"/>
+                </svg>
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#25D36622,#12926633);">💬</div>
+                <div class="card-body">
+                  <div class="card-tag">Chat · Socket.io · MongoDB</div>
+                  <div class="card-title">ChatLink — Mensagens em Tempo Real</div>
+                  <div class="card-desc">App de chat com salas, notificações push, upload de mídia e criptografia end-to-end.</div>
+                  <a href="#" class="card-link">
+                    Ver Projeto
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" data-index="3">
+              <div class="card-inner">
+                <svg class="card-border-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="298" height="338" rx="16" ry="16"/>
+                </svg>
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#f59e0b22,#ef444433);">🎨</div>
+                <div class="card-body">
+                  <div class="card-tag">Portfolio · Next.js · Tailwind</div>
+                  <div class="card-title">DesignHub — Portfólio Criativo</div>
+                  <div class="card-desc">Portfólio para designers com galeria, animações 3D e CMS headless integrado.</div>
+                  <a href="#" class="card-link">
+                    Ver Projeto
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card" data-index="4">
+              <div class="card-inner">
+                <svg class="card-border-svg" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="1" width="298" height="338" rx="16" ry="16"/>
+                </svg>
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#0a66c222,#0ea5e933);">📱</div>
+                <div class="card-body">
+                  <div class="card-tag">App · React Native · Firebase</div>
+                  <div class="card-title">TaskFlow — Gestão de Tarefas</div>
+                  <div class="card-desc">App mobile de produtividade com sincronização em nuvem, kanban e relatórios.</div>
+                  <a href="#" class="card-link">
+                    Ver Projeto
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /track -->
+        </div>
+
+        <div class="carousel-nav">
+          <button class="carousel-btn" id="prevBtn" aria-label="Anterior">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-btn" id="nextBtn" aria-label="Próximo">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 3: SKILLS ─── -->
+<section id="habilidades">
+  <div class="polygon-left"></div>
+  <div class="avatar-overlay avatar-left">
+    <img src="./src/assets/avatar/avatar-habilidades.png" alt="Skills Avatar" />
+  </div>
+
+  <div class="section-content">
+    <div class="skills-layout">
+      <div class="skills-text reveal">
+        <div class="section-label">Expertise</div>
+        <h2 class="section-title">Minhas <span>Habilidades</span></h2>
+        <p class="section-desc">Tecnologias e ferramentas que utilizo para transformar ideias em produtos digitais excepcionais.</p>
+
+        <div class="skills-groups">
+          <div>
+            <div class="skills-group-title">Front-End</div>
+            <div class="skills-row">
+              <div class="skill-chip"><div class="skill-icon icon-html"><img src="src/assets/img/html5.png" alt="HTML5"></div><span class="skill-name">HTML5</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-css"><img src="src/assets/img/css3.png" alt="CSS3"></div><span class="skill-name">CSS3</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-js"><img src="src/assets/img/js.png" alt="JS"></div><span class="skill-name">JavaScript</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-ts"><img src="src/assets/img/ts.png" alt="TS"></div><span class="skill-name">TypeScript</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-tailwind"><img src="src/assets/img/tailwind.png" alt="Tailwind"></div><span class="skill-name">Tailwind</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-react"><img src="src/assets/img/react.png" alt="React"></div><span class="skill-name">React</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-vue"><img src="src/assets/img/vue.png" alt="Vue"></div><span class="skill-name">Vue</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-next"><img src="src/assets/img/next.png" alt="Next"></div><span class="skill-name">Next</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="skills-group-title">Back-End</div>
+            <div class="skills-row">
+              <div class="skill-chip"><div class="skill-icon icon-python"><img src="src/assets/img/python.png" alt="Python"></div><span class="skill-name">Python</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-java"><img src="src/assets/img/java.png" alt="JAVA"></div><span class="skill-name">JAVA</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-php"><img src="src/assets/img/php.png" alt="PHP"></div><span class="skill-name">PHP</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-c"><img src="src/assets/img/C.png" alt="C"></div><span class="skill-name">C</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-flask"><img src="src/assets/img/flask.png" alt="Flask"></div><span class="skill-name">Flask</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-springboot"><img src="src/assets/img/springboot.png" alt="SpringBoot"></div><span class="skill-name">SpringBoot</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-node"><img src="src/assets/img/node.png" alt="Node"></div><span class="skill-name">Node</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-express"><img src="src/assets/img/express.png" alt="Express"></div><span class="skill-name">Express</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="skills-group-title">Banco de Dados</div>
+            <div class="skills-row">
+              <div class="skill-chip"><div class="skill-icon icon-mysql"><img src="src/assets/img/mysql.png" alt="MySQL"></div><span class="skill-name">MySQL</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-postgres"><img src="src/assets/img/postgresql.png" alt="PostgreSLQ"></div><span class="skill-name">PostgreSQL</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-mongo"><img src="src/assets/img/mongodb.png" alt="MongoDB"></div><span class="skill-name">MongoDB</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="skills-group-title">Outros</div>
+            <div class="skills-row">
+              <div class="skill-chip"><div class="skill-icon icon-git"><img src="src/assets/img/git.png" alt="Git"></div><span class="skill-name">Git</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-github"><img src="src/assets/img/github.png" alt="GitHub"></div><span class="skill-name">GitHub</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-docker"><img src="src/assets/img/docker.png" alt="Docker"></div><span class="skill-name">Docker</span></div>
+              <div class="skill-chip"><div class="skill-icon icon-discordpy"><img src="src/assets/img/discordpy.png" alt="DiscordPY"></div><span class="skill-name">Discord.py</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 4: CONTACT ─── -->
+<section id="contato">
+  <div class="polygon-msg"></div>
+  <div class="avatar-overlay avatar-right">
+    <img src="./src/assets/avatar/avatar-contato.png" alt="Contact Avatar" />
+  </div>
+
+  <div class="section-content">
+    <div class="contact-layout">
+      <div class="contact-text reveal">
+        <div class="section-label">Contato</div>
+        <h2 class="section-title">Vamos <span>Trabalhar</span> Juntos?</h2>
+        <p class="section-desc">Estou sempre aberto a novas oportunidades, colaborações e projetos interessantes. Entre em contato!</p>
+
+        <div class="social-container">
+
+          <a href="https://github.com/LGSFernandes" target="_blank" rel="noopener" class="social-link-wrap">
+            <div class="social-item social-github">
+              <div class="social-item-inner">
+                <div class="social-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-platform">GitHub</span>
+                  <span class="social-handle">LFernandes</span>
+                </div>
+                <span class="social-arrow">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/luckas-guylherme-souto-da-cunha-fernandes-8b9b16345/" target="_blank" rel="noopener" class="social-link-wrap">
+            <div class="social-item social-linkedin">
+              <div class="social-item-inner">
+                <div class="social-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-platform">LinkedIn</span>
+                  <span class="social-handle">LFernandes</span>
+                </div>
+                <span class="social-arrow">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/lckxs.src" target="_blank" rel="noopener" class="social-link-wrap">
+            <div class="social-item social-instagram">
+              <div class="social-item-inner">
+                <div class="social-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-platform">Instagram</span>
+                  <span class="social-handle">lckxs.src</span>
+                </div>
+                <span class="social-arrow">→</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="mailto:contato@luckas.fernandes14@gmail.com" class="social-link-wrap">
+            <div class="social-item social-email">
+              <div class="social-item-inner">
+                <div class="social-icon-wrap">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 8.586 6.414a2 2 0 0 0 2.828 0L22 7"/></svg>
+                </div>
+                <div class="social-info">
+                  <span class="social-platform">E-mail</span>
+                  <span class="social-handle">luckas.fernandes14@gmail.com</span>
+                </div>
+                <span class="social-arrow">→</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">LF<span style="font-weight:400;background:none;-webkit-text-fill-color:var(--text3);">ernandes</span></a>
+      <p>Desenvolvedor Web apaixonado por criar experiências digitais incríveis, modernas e performáticas.</p>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Navegação</div>
+      <ul class="footer-links">
+        <li><a href="#hero">Início</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Projetos</div>
+      <ul class="footer-links">
+        <li><a href="#">ShopFlow</a></li>
+        <li><a href="#">DataVis</a></li>
+        <li><a href="#">ChatLink</a></li>
+        <li><a href="#">DesignHub</a></li>
+        <li><a href="#">TaskFlow</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Contato</div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/LGSFernandes" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/luckas-guylherme-souto-da-cunha-fernandes-8b9b16345/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://instagram.com/lckxs.src" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="mailto:luckas.fernandes14@gmail.com">E-mail</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <span>LFernandes</span>. Todos os direitos reservados.</p>
+    <div class="footer-socials">
+      <a href="https://github.com/LGSFernandes" target="_blank" rel="noopener" class="footer-social-btn" title="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/luckas-guylherme-souto-da-cunha-fernandes-8b9b16345/" target="_blank" rel="noopener" class="footer-social-btn" title="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://instagram.com/lckxs.src" target="_blank" rel="noopener" class="footer-social-btn" title="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="mailto:luckas.fernandes14@gmail.com" class="footer-social-btn" title="E-mail">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 8.586 6.414a2 2 0 0 0 2.828 0L22 7"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="src/assets/js/script.js"></script>
+
+</body>
+</html>
