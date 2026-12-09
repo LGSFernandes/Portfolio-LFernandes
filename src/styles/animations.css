@@ -1,0 +1,316 @@
+/*
+ * Animações em CSS: só transform e opacity.
+ * O bloco final desliga tudo para quem pede menos movimento; o site continua completo sem elas.
+ */
+
+@keyframes blob-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.12);
+  }
+}
+
+@keyframes blob-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, 6vh, 0) scale(0.92);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sheen-pass {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cenário de fundo */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 38rem at 85% -10%, rgb(113 85 217 / 0.28), transparent 65%),
+    radial-gradient(52rem 34rem at -10% 18%, rgb(77 141 255 / 0.18), transparent 62%),
+    linear-gradient(180deg, var(--color-canvas) 0%, var(--color-canvas-2) 100%);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 20%, transparent 75%);
+}
+
+.bg-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(179 156 255 / 0.22) 1px, transparent 1.4px);
+  background-size: 120px 120px;
+  background-position: 30px 50px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 60%);
+  mask-image: linear-gradient(180deg, #000, transparent 60%);
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.bg-blob-a {
+  top: -12rem;
+  right: -8rem;
+  width: 38rem;
+  height: 38rem;
+  background: radial-gradient(circle, rgb(144 101 255 / 0.32), transparent 68%);
+  animation: blob-a 26s var(--ease-in-out) infinite;
+}
+
+.bg-blob-b {
+  top: 30vh;
+  left: -14rem;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, rgb(77 141 255 / 0.24), transparent 68%);
+  animation: blob-b 32s var(--ease-in-out) infinite;
+}
+
+.bg-blob-c {
+  bottom: -14rem;
+  right: 18vw;
+  width: 30rem;
+  height: 30rem;
+  background: radial-gradient(circle, rgb(85 214 232 / 0.14), transparent 68%);
+  animation: blob-a 38s var(--ease-in-out) infinite reverse;
+}
+
+/* Elementos flutuantes do Hero */
+.float-y {
+  animation: float-y var(--float-duration, 7s) var(--ease-in-out) infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 3.6s var(--ease-in-out) infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+
+/* Brilho que atravessa o botão primário ao passar o mouse ou focar */
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.btn-sheen:is(:hover, :focus-visible)::after {
+  animation: sheen-pass 0.9s var(--ease-out);
+}
+
+/* Card de projeto: luz que acompanha o ponteiro e inclinação suave (definidos por useCardPointer) */
+.card-fx {
+  --mx: 50%;
+  --my: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.card-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    28rem circle at var(--mx) var(--my),
+    rgb(144 101 255 / 0.16),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.card-fx:is(:hover, :focus-within) {
+  border-color: rgb(144 101 255 / 0.45);
+  box-shadow: var(--shadow-e3);
+}
+
+.card-fx:is(:hover, :focus-within)::after {
+  opacity: 1;
+}
+
+/* Diálogo nativo <dialog>: o navegador cuida de foco, Esc e inércia do fundo */
+dialog.project-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+dialog.project-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  dialog.project-dialog[open] {
+    padding: 1.5rem;
+  }
+}
+
+dialog.project-dialog[open] .project-dialog-panel {
+  animation: dialog-in 280ms var(--ease-out) both;
+}
+
+dialog.project-dialog[data-closing='true'] .project-dialog-panel {
+  animation: dialog-out 180ms var(--ease-in-out) both;
+}
+
+dialog.project-dialog::backdrop {
+  background: rgb(4 6 14 / 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: backdrop-in 240ms var(--ease-out) both;
+}
+
+body:has(dialog.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.toast-in {
+  animation: toast-in 200ms var(--ease-out) both;
+}
+
+@media (max-width: 39.99rem) {
+  .bg-blob-c,
+  .bg-dots {
+    display: none;
+  }
+
+  .bg-blob-a {
+    width: 26rem;
+    height: 26rem;
+  }
+
+  .bg-blob-b {
+    width: 22rem;
+    height: 22rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .bg-blob,
+  .float-y,
+  .node-pulse {
+    animation: none !important;
+  }
+
+  .card-fx {
+    transform: none !important;
+  }
+}
