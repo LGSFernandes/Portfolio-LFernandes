@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title">
+  <title id="title">Luckas Fernandes — LF</title>
+  <rect width="1000" height="1000" rx="230" fill="#080b16"/>
+  <rect x="9" y="9" width="982" height="982" rx="222" fill="none" stroke="#a0aac0" stroke-opacity=".12" stroke-width="10"/>
+  <defs>
+    <linearGradient id="brand" x1="18%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#4d8dff"/>
+      <stop offset="52%" stop-color="#6f78ff"/>
+      <stop offset="100%" stop-color="#9065ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#brand)" transform="translate(130.8 198.4) scale(1.3) translate(-384 -344)">
+    <!-- Lower L-shaped stroke and rising diagonal terminal. -->
+    <path d="M 501 344
+             L 384 435
+             L 385 806
+             L 724 806
+             L 724 676
+             L 816 675
+             L 892 588
+             L 675 588
+             L 655 659
+             L 640 711
+             L 500 711
+             L 498 570
+             L 501 475
+             Z"/>
+    <!-- Upper F stroke, interlocking with the lower form. -->
+    <path d="M 549 678
+             L 549 518
+             L 631 439
+             L 952 439
+             L 876 530
+             L 641 530
+             L 639 566
+             L 639 678
+             Z"/>
+  </g>
+</svg>
